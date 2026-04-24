@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINAP POS System</title>
+    <link rel="icon" type="image/png" href="images/store.png">
+    <link rel="stylesheet" href="pos.css">
+    
+</head>
+<body>
+
+<main>
+    <div class="panel admin-panel">
+        <h3>⚙️ Setup</h3>
+        <label>Cashier Name</label>
+        <input type="text" id="cashierInput" value="Staff 1" onkeyup="updateCashier()">
+        
+        <button class="btn-secondary" onclick="loginAdmin()" id="adminLoginBtn">🔐 Admin Login</button>
+        
+        <div id="adminTools" style="display: none;">
+            <hr>
+            <h4>Add Product</h4>
+            <input type="text" id="newName" placeholder="Item Name">
+            <input type="number" id="newPrice" placeholder="Price">
+            <input type="number" id="newStock" placeholder="Initial Stock" value="10">
+            <input type="text" id="newCat" placeholder="Category">
+            <input type="file" id="newImg" accept="image/*">
+            <button class="btn-add" onclick="addNewItem()">➕ Save Item</button>
+            <hr>
+            <button class="btn-secondary" onclick="exportData()">📥 Backup Data</button>
+            <button class="btn-secondary" onclick="document.getElementById('importFile').click()">📤 Load Data</button>
+            <input type="file" id="importFile" style="display:none" onchange="importData(event)">
+            <button class="btn-secondary" onclick="viewSales()">📊 View Sales Log</button>
+        </div>
+    </div>
+
+    <div class="panel inventory-panel">
+        <input type="text" id="searchBar" placeholder="🔍 Search products..." onkeyup="renderInventory()">
+        <div class="category-tabs" id="categoryTabs"></div>
+        <div class="item-grid" id="itemGrid"></div>
+    </div>
+
+    <div class="panel cart-panel" id="printableReceipt">
+        <div class="receipt-header">
+            <h2 style="margin:0;">SINAP GROCERY STORE</h2>
+            <p style="margin: 2px; font-size: 0.8em;">Anito, Mambajao Camiguin</p>
+            <p style="margin: 2px; font-weight: bold;">OFFICIAL RECEIPT</p>
+        </div>
+        
+        <div style="font-size: 0.8em; margin-bottom: 10px;">
+            <div style="display:flex; justify-content: space-between;"><span>CASHIER:</span> <span id="displayCashier">Staff 1</span></div>
+            <div style="display:flex; justify-content: space-between;"><span>DATE:</span> <span id="currentDate"></span></div>
+        </div>
+        
+        <div class="receipt-area" id="cartItems"></div>
+
+        <div class="totals-area">
+            <div class="grand-total"><span>TOTAL:</span> <span id="grandTotal">0.00</span></div>
+            <div class="change-section">
+                <div class="line-item change-input-row">
+                    <span>Cash:</span>
+                    <input type="number" id="cashTendered" step="0.01" placeholder="0.00" onkeyup="calculateChange()" style="margin:0; text-align: right;">
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; margin-top: 5px;">
+                    <span>CHANGE:</span> <span id="changeAmount">0.00</span>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 15px;">
+            <button class="btn-print" onclick="processSale()">🖨️ Complete & Print</button>
+            <button class="btn-clear" onclick="clearCart()">❌ Clear Cart</button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 | <strong>Celwyn Alexis B. Panis</strong> | Mambajao, Camiguin Philippines</p>
+</footer>
+
+<div id="editModal">
+    <div style="background:white; padding:25px; border-radius:12px; width:320px;">
+        <h3>Edit Product</h3>
+        <input type="text" id="editName">
+        <input type="number" id="editPrice">
+        <input type="text" id="editCategory">
+        <input type="number" id="editStock">
+        <button class="btn-add" onclick="saveEdit()">💾 Update</button>
+        <button class="btn-clear" onclick="closeEdit()">Cancel</button>
+    </div>
+</div>
+
+<script src="pos.js"></script>
+</body>
+</html>

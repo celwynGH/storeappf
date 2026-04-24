@@ -1,0 +1,86 @@
+ :root { 
+            --primary: #2c3e50; 
+            --accent: #3498db; 
+            --success: #27ae60; 
+            --danger: #e74c3c; 
+            --light: #f4f7f6; 
+            --dark: #2c3e50;
+        }
+        
+        /* Updated Body for Vertical Layout */
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            display: flex; 
+            flex-direction: column; /* Stack main content and footer vertically */
+            background: var(--light); 
+            min-height: 100vh; /* Ensure it takes full screen height */
+            margin: 0;
+        }
+
+        /* Container for the 3 POS panels */
+        main {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            flex-grow: 1; /* Pushes footer down */
+            height: 85vh; /* Keep panels scrollable */
+        }
+
+        .panel { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+        .admin-panel { flex: 1; max-width: 280px; overflow-y: auto; }
+        .inventory-panel { flex: 2; display: flex; flex-direction: column; }
+        .cart-panel { flex: 1.2; min-width: 350px; border-left: 2px solid #eee; }
+
+        input, select, button { width: 100%; padding: 10px; margin: 5px 0 12px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        button { cursor: pointer; border: none; font-weight: bold; color: white; transition: 0.2s; }
+        button:hover { filter: brightness(90%); }
+        
+        .btn-add { background: var(--success); }
+        .btn-print { background: var(--primary); font-size: 1.1em; padding: 15px; }
+        .btn-clear { background: #95a5a6; }
+        .btn-secondary { background: #7f8c8d; font-size: 0.85em; }
+        .btn-danger { background: var(--danger); }
+
+        .category-tabs { display: flex; gap: 8px; margin-bottom: 15px; overflow-x: auto; padding-bottom: 10px; }
+        .tab { background: #e0e0e0; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85em; white-space: nowrap; }
+        .tab.active { background: var(--accent); color: white; }
+
+        .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; overflow-y: auto; flex-grow: 1; }
+        .card { border: 1px solid #eee; padding: 10px; text-align: center; cursor: pointer; border-radius: 10px; background: #fff; position: relative; transition: transform 0.1s; }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 90px; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
+        .card-cat { font-size: 0.7em; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .admin-controls { display: none; position: absolute; top: 5px; right: 5px; gap: 5px; }
+        .admin-mode .admin-controls { display: flex; }
+        .mini-btn { width: 24px; height: 24px; padding: 0; line-height: 24px; border-radius: 50%; font-size: 12px; margin: 0; }
+
+        .receipt-header { text-align: center; border-bottom: 1px dashed #333; padding-bottom: 10px; margin-bottom: 10px; }
+        .receipt-area { flex-grow: 1; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 0.9em; }
+        .line-item { display: grid; grid-template-columns: 1fr 50px 80px; margin-bottom: 8px; align-items: center; }
+        .qty-controls { display: flex; align-items: center; gap: 5px; justify-content: flex-end; }
+        .qty-btn { width: 20px; height: 20px; padding: 0; background: #eee; color: #333; border-radius: 4px; }
+        
+        .totals-area { border-top: 2px solid #333; padding-top: 10px; margin-top: 10px; }
+        .grand-total { font-size: 1.4em; font-weight: bold; color: var(--danger); display: flex; justify-content: space-between; margin: 10px 0; }
+        .change-section { background: #f9f9f9; padding: 10px; border-radius: 6px; }
+
+        #editModal { display:none; position:fixed; z-index:100; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; }
+
+        @media print {
+            body * { visibility: hidden; }
+            footer { display: none; }
+            #printableReceipt, #printableReceipt * { visibility: visible; }
+            #printableReceipt { position: absolute; left: 0; top: 0; width: 100%; padding: 0; box-shadow: none; }
+            .btn-print, .btn-clear, .qty-btn, .admin-panel, #searchBar, .category-tabs, .change-input-row { display: none !important; }
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: white;
+            color: #666;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.85rem;
+            border-top: 1px solid #ddd;
+        }
